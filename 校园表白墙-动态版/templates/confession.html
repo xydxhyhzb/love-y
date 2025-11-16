@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园表白墙</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-bottom: 70px;
+        }
+        .card {
+            transition: transform 0.3s;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .confession-type {
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        .type-love {
+            background-color: #ffdddd;
+            color: #ff6b6b;
+        }
+        .type-friendship {
+            background-color: #e3f2fd;
+            color: #2196f3;
+        }
+        .type-thanks {
+            background-color: #e8f5e9;
+            color: #4caf50;
+        }
+        .type-others {
+            background-color: #f3e5f5;
+            color: #9c27b0;
+        }
+        .card-footer {
+            background-color: rgba(0,0,0,.03);
+        }
+        .img-thumbnail {
+            max-width: 150px;
+            max-height: 150px;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.3s;
+        }
+        .img-thumbnail:hover {
+            transform: scale(1.05);
+        }
+        .date-filter {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+        .date-btn {
+            margin: 3px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            padding: 5px 12px;
+        }
+        .date-btn.active {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .preview-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            cursor: pointer;
+        }
+        .preview-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .preview-content img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-heart-fill"></i> 校园表白墙
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#form-section">
+                            <i class="bi bi-pencil-square"></i> 发布表白
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">
+                            <i class="bi bi-gear"></i> 管理后台
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- 发布表白表单 -->
+        <div id="form-section" class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-heart-fill"></i> 发布表白</h5>
+            </div>
+            <div class="card-body">
+                <form id="confession-form" enctype="multipart/form-data">
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="to" class="form-label">致</label>
+                            <input type="text" class="form-control" id="to" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="from" class="form-label">来自</label>
+                            <input type="text" class="form-control" id="from" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="type" class="form-label">表白类型</label>
+                        <select class="form-select" id="type" required>
+                            <option value="">请选择类型</option>
+                            <option value="love">恋爱表白</option>
+                            <option value="friendship">友谊告白</option>
+                            <option value="thanks">感谢信</option>
+                            <option value="others">其他</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">表白内容</label>
+                        <textarea class="form-control" id="content" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="images" class="form-label">上传图片 (可选)</label>
+                        <input type="file" class="form-control" id="images" multiple accept="image/*">
+                        <div class="form-text">可以上传多张图片，支持格式：png, jpg, jpeg, gif, webp</div>
+                        <div id="image-preview" class="mt-2"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-heart-fill"></i> 发布表白
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 日期筛选 -->
+        <div class="date-filter">
+            <h6 class="mb-3"><i class="bi bi-calendar3"></i> 按日期浏览表白</h6>
+            <div id="date-buttons">
+                <button class="btn btn-outline-primary date-btn active" data-date="all">
+                    全部
+                </button>
+            </div>
+        </div>
+
+        <!-- 表白列表 -->
+        <h4 class="mb-3"><i class="bi bi-chat-heart"></i> <span id="list-title">全部表白</span></h4>
+        <div id="confessions-container">
+            <!-- 表白卡片将动态加载到这里 -->
+        </div>
+        
+        <!-- 加载更多按钮 -->
+        <div class="text-center mt-4">
+            <button id="load-more" class="btn btn-outline-primary" style="display: none;">
+                加载更多
+            </button>
+        </div>
+        
+        <!-- 加载动画 -->
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">加载中...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div id="image-modal" class="preview-modal">
+        <span class="close-preview">&times;</span>
+        <div class="preview-content">
+            <img id="modal-image" src="" alt="图片预览">
+        </div>
+    </div>
+
+    <!-- Toast通知容器 -->
+    <div class="toast-container"></div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4 mt-5 fixed-bottom">
+        <div class="container text-center">
+            <p>&copy; 2025 校园表白墙 - 让爱在校园中传递</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 全局变量
+        let currentPage = 1;
+        let hasMore = true;
+        let isLoading = false;
+        let currentFilter = 'all';
+
+        // DOM元素
+        const confessionForm = document.getElementById('confession-form');
+        const confessionsContainer = document.getElementById('confessions-container');
+        const loadMoreBtn = document.getElementById('load-more');
+        const loadingSpinner = document.querySelector('.loading-spinner');
+        const imageInput = document.getElementById('images');
+        const imagePreview = document.getElementById('image-preview');
+        const listTitle = document.getElementById('list-title');
+        const imageModal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const closePreview = document.querySelector('.close-preview');
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConfessions();
+            loadDateButtons();
+            
+            // 表单提交事件
+            confessionForm.addEventListener('submit', handleSubmit);
+            
+            // 加载更多按钮事件
+            loadMoreBtn.addEventListener('click', loadMore);
+            
+            // 图片上传预览
+            imageInput.addEventListener('change', handleImagePreview);
+            
+            // 图片预览模态框事件
+            imageModal.addEventListener('click', function() {
+                imageModal.style.display = 'none';
+            });
+            
+            closePreview.addEventListener('click', function() {
+                imageModal.style.display = 'none';
+            });
+        });
+
+        // 加载表白列表
+        function loadConfessions(page = 1, append = false, date = 'all') {
+            if (isLoading) return;
+            
+            isLoading = true;
+            loadingSpinner.style.display = 'block';
+            
+            let url = date === 'all' 
+                ? `/api/confessions?page=${page}`
+                : `/api/confessions/by-date?date=${date}&page=${page}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.confessions && data.confessions.length > 0) {
+                        if (!append) {
+                            confessionsContainer.innerHTML = '';
+                        }
+                        
+                        data.confessions.forEach(confession => {
+                            confessionsContainer.appendChild(createConfessionCard(confession));
+                        });
+                        
+                        hasMore = data.has_next || false;
+                        
+                        if (hasMore) {
+                            loadMoreBtn.style.display = 'inline-block';
+                        } else {
+                            loadMoreBtn.style.display = 'none';
+                        }
+                    } else {
+                        if (!append) {
+                            confessionsContainer.innerHTML = '<div class="alert alert-info">暂无表白记录</div>';
+                        }
+                        loadMoreBtn.style.display = 'none';
+                        hasMore = false;
+                    }
+                    
+                    currentPage = page;
+                    isLoading = false;
+                    loadingSpinner.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('加载表白失败', 'danger');
+                    isLoading = false;
+                    loadingSpinner.style.display = 'none';
+                });
+        }
+
+        // 加载更多表白
+        function loadMore() {
+            if (hasMore && !isLoading) {
+                loadConfessions(currentPage + 1, true, currentFilter);
+            }
+        }
+
+        // 加载日期按钮
+        function loadDateButtons() {
+            fetch('/api/confessions/by-date')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.date_stats && data.date_stats.length > 0) {
+                        const dateButtons = document.getElementById('date-buttons');
+                        
+                        // 清空已有按钮（保留"全部"按钮）
+                        while (dateButtons.children.length > 1) {
+                            dateButtons.removeChild(dateButtons.lastChild);
+                        }
+                        
+                        // 添加日期按钮
+                        data.date_stats.forEach(stat => {
+                            const btn = document.createElement('button');
+                            btn.className = 'btn btn-outline-secondary date-btn';
+                            btn.setAttribute('data-date', stat.date);
+                            btn.textContent = `${stat.date} (${stat.count})`;
+                            btn.addEventListener('click', function() {
+                                // 移除所有active类
+                                document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+                                // 添加active类到当前按钮
+                                this.classList.add('active');
+                                // 更新当前筛选
+                                currentFilter = stat.date;
+                                // 更新标题
+                                listTitle.textContent = `${stat.date} 的表白`;
+                                // 重新加载表白
+                                loadConfessions(1, false, stat.date);
+                            });
+                            dateButtons.appendChild(btn);
+                        });
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // 创建表白卡片
+        function createConfessionCard(confession) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const typeClass = getTypeClass(confession.type);
+            const typeText = getTypeText(confession.type);
+            
+            // 创建图片HTML
+            let imagesHtml = '';
+            if (confession.images && confession.images.length > 0) {
+                imagesHtml = '<div class="mt-3">';
+                confession.images.forEach(img => {
+                    imagesHtml += `<img src="/uploads/${img}" class="img-thumbnail" alt="表白图片" onclick="showImagePreview('/uploads/${img}')">`;
+                });
+                imagesHtml += '</div>';
+            }
+            
+            card.innerHTML = `
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="card-title mb-0">
+                            <span class="confession-type ${typeClass}">${typeText}</span>
+                            <strong>致：${confession.to_who}</strong>
+                        </h6>
+                        <small class="text-muted">${confession.created_at}</small>
+                    </div>
+                    <div class="card-text">
+                        <p>${confession.content}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">来自：${confession.from_who}</small>
+                            <button class="btn btn-sm btn-outline-danger like-btn" data-id="${confession.id}">
+                                <i class="bi bi-heart-fill"></i> ${confession.likes}
+                            </button>
+                        </div>
+                        ${imagesHtml}
+                    </div>
+                </div>
+            `;
+            
+            // 添加点赞事件
+            const likeBtn = card.querySelector('.like-btn');
+            likeBtn.addEventListener('click', function() {
+                likeConfession(confession.id);
+            });
+            
+            return card;
+        }
+
+        // 获取类型样式类
+        function getTypeClass(type) {
+            const typeClasses = {
+                'love': 'type-love',
+                'friendship': 'type-friendship',
+                'thanks': 'type-thanks',
+                'others': 'type-others'
+            };
+            return typeClasses[type] || 'type-others';
+        }
+
+        // 获取类型文本
+        function getTypeText(type) {
+            const typeTexts = {
+                'love': '恋爱',
+                'friendship': '友谊',
+                'thanks': '感谢',
+                'others': '其他'
+            };
+            return typeTexts[type] || '其他';
+        }
+
+        // 显示图片预览
+        function showImagePreview(imageSrc) {
+            modalImage.src = imageSrc;
+            imageModal.style.display = 'block';
+        }
+
+        // 处理表单提交
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(confessionForm);
+            
+            fetch('/api/confessions', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('表白发布成功！', 'success');
+                    confessionForm.reset();
+                    imagePreview.innerHTML = '';
+                    currentPage = 1;
+                    hasMore = true;
+                    loadConfessions();
+                    loadDateButtons();
+                } else {
+                    showToast(data.error || '发布失败', 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('发布失败，请稍后再试', 'danger');
+            });
+        }
+
+        // 处理图片预览
+        function handleImagePreview() {
+            imagePreview.innerHTML = '';
+            
+            Array.from(imageInput.files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'img-thumbnail me-2 mb-2';
+                        img.style.maxWidth = '100px';
+                        img.style.maxHeight = '100px';
+                        imagePreview.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // 点赞表白
+        function likeConfession(id) {
+            fetch(`/api/confessions/${id}/like`, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const likeBtn = document.querySelector(`.like-btn[data-id="${id}"]`);
+                    likeBtn.innerHTML = `<i class="bi bi-heart-fill"></i> ${data.likes}`;
+                    likeBtn.disabled = true;
+                    likeBtn.classList.add('disabled');
+                } else {
+                    showToast(data.error || '点赞失败', 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('点赞失败，请稍后再试', 'danger');
+            });
+        }
+
+        // 显示Toast通知
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container');
+            const toastId = 'toast-' + Date.now();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+            toast.id = toastId;
+            
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast, {
+                autohide: true,
+                delay: 3000
+            });
+            
+            bsToast.show();
+            
+            toast.addEventListener('hidden.bs.toast', function() {
+                toast.remove();
+            });
+        }
+    </script>
+</body>
+</html>

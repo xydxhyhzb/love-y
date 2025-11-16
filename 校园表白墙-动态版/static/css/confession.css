@@ -1,0 +1,1145 @@
+/* 校园表白墙样式 */
+
+/* 基础样式 */
+body {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 卡片样式 */
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 时间线样式 */
+.timeline {
+    position: relative;
+    padding: 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -2px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4e73df, #e91e63);
+    z-index: 1;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 日期分组样式 */
+.date-group {
+    margin-bottom: 2rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.date-header {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.date-header h3 {
+    display: inline-block;
+    background-color: white;
+    color: #4e73df;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 表白卡片样式 */
+.confession-card {
+    margin-bottom: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    width: 48%;
+    margin-right: 2%;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-card:nth-child(even) {
+    margin-left: 50%;
+    margin-right: 0;
+    margin-left: 2%;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-card::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border: 4px solid #4e73df;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-card:nth-child(odd)::before {
+    left: -10px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-card:nth-child(even)::before {
+    right: -10px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    background-color: #f8f9fa;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-type {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.type-love {
+    background: linear-gradient(45deg, #e91e63, #f06292);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.type-friendship {
+    background: linear-gradient(45deg, #4caf50, #81c784);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.type-admiration {
+    background: linear-gradient(45deg, #ff9800, #ffb74d);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.type-thanks {
+    background: linear-gradient(45deg, #9c27b0, #ba68c8);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-body {
+    padding: 1.5rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-content {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-footer {
+    padding: 1rem;
+    border-top: 1px solid #e9ecef;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-timestamp {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.confession-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 媒体预览样式 */
+.media-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.media-item {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.media-item:hover {
+    transform: scale(1.05);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.media-video {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 上传预览样式 */
+.upload-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.upload-item {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.upload-preview img,
+.upload-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.upload-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 按钮样式 */
+.btn-like {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    color: #e91e63;
+    transition: all 0.3s ease;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+.btn-like:hover, .btn-like.liked {
+    background: #e91e63;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+    
+    .confession-card::before {
+        left: 50% !important;
+        margin-left: -10px !important;
+        right: auto !important;
+    }
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+    
+    .timeline::before {
+        left: 15px;
+    }
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+    
+    .confession-card::before {
+        left: 5px !important;
+    }
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .confession-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .confession-card:nth-child(even) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .confession-card::before {
+        display: none;
+    }
+    
+    .timeline::before {
+        display: none;
+    }
+}
